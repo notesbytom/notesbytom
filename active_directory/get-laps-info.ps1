@@ -22,3 +22,4 @@ function get-laps($hostName = $env:COMPUTERNAME) {
 }
 
 # Also try `Get-LapsADPassword COMPUTERNAME` which will return a SecureString along with the Expiration Date.
+# There may also be an `-AsPlainText` convenience parameter - use caution with that option.
