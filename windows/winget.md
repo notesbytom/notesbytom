@@ -7,7 +7,9 @@ Package Management on Windows now supports the `winget` command-line tool.
 * `winget show Git.Git`
   * `winget install Git.Git`
   * If the user does Not have administrative privileges, it can/will install in user-mode (single-user non-privileged install).
-* `winget install Mozilla.Firefox --scope user`
+* `winget install Mozilla.Firefox.ESR.MSIX --scope user`
+  * The Extended Support Release (ESR) `Mozilla.Firefox.ESR.MSIX` continues to work for winget `user` scope installs.
+  * `Mozilla.Firefox` Non-ESR switched to `nullsoft` installer after 137.0.1 which only supports `machine` winget installs.
 * `winget install WinSCP.WinSCP --scope user`
 
 ## Download for Offline Install
