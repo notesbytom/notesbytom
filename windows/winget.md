@@ -14,13 +14,27 @@ Package Management on Windows now supports the `winget` command-line tool.
 
 ## Download for Offline Install
 
-For offline install needs, try the [`winget download` command][1].
+For offline install needs, try the [`winget download`][1] command.
 * One app to try this with: "Windows Notepad [9MSMLRH6LZF3]"
 * If applicable also try `--skip-license`
 
 ## Troubleshooting
 
 * [install][2] options `--verbose` and `--open-logs` may be useful for troubleshooting installs.
+  * This is especially helpful when troubleshooting `--scope user` installs.
+ 
+## Self-Hosting Winget Source of Package Installers
+
+In addition to development and testing, self-hosting package installers as a local `winget source`
+is useful for offline and air-gapped environments. There are some hints about how to do this in
+the `winget-cli` source code `AppInstallerCLIE2ETests` project.
+
+* End-to-end testing [WinGetSourceCreator and IndexCreationTool][3]
+  * Binaries are not provided, so building from source is necessary.
+  * Review `winget-cli` source code "[Developer guidance][4]" for building hints.
+    * Including Sections: Prerequisites, Building the client, Running End-to-End Tests
 
 [1]: https://learn.microsoft.com/en-us/windows/package-manager/winget/download
 [2]: https://learn.microsoft.com/en-us/windows/package-manager/winget/install
+[3]: https://github.com/microsoft/winget-cli/blob/master/src/AppInstallerCLIE2ETests/README.md#wingetsourcecreator
+[4]: https://github.com/microsoft/winget-cli/blob/master/doc/Developing.md
