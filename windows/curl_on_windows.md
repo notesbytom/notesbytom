@@ -57,4 +57,8 @@ Examples for setting Windows environment variables both temporarily (process lev
 * powershell (temporary): `$env:HOME=$env:USERPROFILE`
 * `setx` ... I don't know how to use this but I think it can set persistent environment variables
 * GUI: `rundll32 sysdm.cpl,EditEnvironmentVariables`
-* powershell (persistent or temp): [`[Environment]::SetEnvironmentVariable(...)`](https://docs.microsoft.com/en-us/dotnet/api/system.environment.setenvironmentvariable)
+* powershell (persistent or temp): [`[Environment]::SetEnvironmentVariable(...)`][1]
+  * [`[EnvironmentVariableTarget]`][2]: Process, User, or Machine
+
+[1]: https://docs.microsoft.com/en-us/dotnet/api/system.environment.setenvironmentvariable
+[2]: https://learn.microsoft.com/en-us/dotnet/api/system.environmentvariabletarget
