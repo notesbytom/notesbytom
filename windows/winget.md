@@ -24,6 +24,12 @@ For offline install needs, try the [`winget download`][1] command.
 * [install][2] options `--verbose` and `--open-logs` may be useful for troubleshooting installs.
   * This is especially helpful when troubleshooting `--scope user` installs.
 * User Scope installs might be found under `$env:LOCALAPPDATA\Programs\...`
+* Log files go to a folder listed by `winget --info`
+  * ```powershell
+    $match = winget.exe --info | select-string '^Logs[ ]+(.*)$' | select-object -expandproperty Matches
+    explorer.exe "$([Environment]::ExpandEnvironmentVariables($match.Groups[1].Value))"
+    ```
+  * Defaults to `Local State\DiagOutputDir` in the winget LOCALAPPDATA folder.
  
 ## Self-Hosting Winget Source of Package Installers
 
