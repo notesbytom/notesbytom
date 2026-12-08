@@ -34,6 +34,7 @@ the `winget-cli` source code `AppInstallerCLIE2ETests` project.
   * Binaries are not provided, so building from source is necessary.
   * Review `winget-cli` source code "[Developer guidance][4]" for building hints.
     * Including Sections: Prerequisites, Building the client, Running End-to-End Tests
+    * Consider using a Solution Filter `.slnf` to build only the desired project(s) from the solution.
 
 [1]: https://learn.microsoft.com/en-us/windows/package-manager/winget/download
 [2]: https://learn.microsoft.com/en-us/windows/package-manager/winget/install
