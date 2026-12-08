@@ -16,7 +16,8 @@ Package Management on Windows now supports the `winget` command-line tool.
 
 For offline install needs, try the [`winget download`][1] command.
 * One app to try this with: "Windows Notepad [9MSMLRH6LZF3]"
-* If applicable also try `--skip-license`
+* If applicable try options like `--skip-license`, `--accept-package-agreements', '--architecture x64`
+* There is an odd bug for winget with the msstore source where many apps show `PackageVersion: Unknown`
 
 ## Troubleshooting
 
@@ -35,8 +36,14 @@ the `winget-cli` source code `AppInstallerCLIE2ETests` project.
   * Review `winget-cli` source code "[Developer guidance][4]" for building hints.
     * Including Sections: Prerequisites, Building the client, Running End-to-End Tests
     * Consider using a Solution Filter `.slnf` to build only the desired project(s) from the solution.
+* [Repository File Structure][5] for manifest file(s)
+  * *Add your manifest files to the repository in the following folder structure: manifests / letter / publisher / application / version*
+* Practical Example using IndexCreationTool
+  * [winget-pkgs-selfhost][6] project by pl4nty on github
 
 [1]: https://learn.microsoft.com/en-us/windows/package-manager/winget/download
 [2]: https://learn.microsoft.com/en-us/windows/package-manager/winget/install
 [3]: https://github.com/microsoft/winget-cli/blob/master/src/AppInstallerCLIE2ETests/README.md#wingetsourcecreator
 [4]: https://github.com/microsoft/winget-cli/blob/master/doc/Developing.md
+[5]: https://learn.microsoft.com/en-us/windows/package-manager/package/repository
+[6]: https://github.com/pl4nty/winget-pkgs-selfhost
