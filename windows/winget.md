@@ -16,7 +16,7 @@ Package Management on Windows now supports the `winget` command-line tool.
 
 For offline install needs, try the [`winget download`][1] command.
 * One app to try this with: "Windows Notepad [9MSMLRH6LZF3]"
-* If applicable try options like `--skip-license`, `--accept-package-agreements', '--architecture x64`
+* If applicable try options like `--skip-license`, `--accept-package-agreements`, `--architecture x64`
 * There is an odd bug for winget with the msstore source where many apps show `PackageVersion: Unknown`
 
 ## Troubleshooting
