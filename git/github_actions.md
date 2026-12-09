@@ -8,7 +8,7 @@ GitHub Actions provides workflow features for things like automated build and te
 * [Manually running a workflow][2]
 * [Events that trigger workflows][3]
 * Starter Workflows
-  * [Manually triggered]4[]
+  * [Manually triggered][4]
   * [MSBuild (Visual Studio)][5]
 
 [1]: https://docs.github.com/en/actions/get-started/quickstart
