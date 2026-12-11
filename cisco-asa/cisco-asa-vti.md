@@ -2,11 +2,30 @@
 
 Route-Based VPN is available on Cisco ASA devices with the VTI feature in recent software versions. 
 
+## Policy Based Traffic Selectors
+
+The older Crypto Map IPsec configuration style was used to specify Policy-Based Traffic Selectors.
+With the new VTI configurations, the ability to specify traffic selectors was missing until v9.19.1.
+Now that the feature has been added, VTI tunnels should be able to fully replace crypto map configs.
+One difference still being that VTI tunnels require some form of routing either static or dynamic.
+Routing for crypto map tunnels was accomplished using the route entries associated with the underlying interface.
+All legacy crypto map tunnels associated with the same outbound interface shared the same route table entries.
+
+* *["9.19(1) [Added] Support for configuring specific traffic selectors using ACL for a static VTI."][6]*
+  * `tunnel protection ipsec policy ACL_NAME`
+  * *"The `tunnel protection ipsec policy` command is an optional command. If an ACL isn’t attached to a static VTI, by default any-any traffic selector is chosen for the VTI tunnel."*
+* *"The [access list can contain single or multiple list selectors][4]. If you do not configure this command, the static VTI interface proposes any-any selectors, which is the default behavior."*
+* The similar feature for Palo Alto firewalls is called "Proxy ID's"
+  * All IPsec tunnels on Palo Alto are route-based VTI style.
+  * Palo Alto allows static route entries based on interface name which is nice for tunnel interfaces.
+    * ASA does not seem to support routing based solely on next-hop interface name.
+
 ## TCP MSS Bug
 
 There is a Cisco Bug for the `sysopt connection tcpmss ...` TCP MSS Clamping feature which requires the setting to be reapplied
 EVEN when the setting is listed correctly in the running and startup configuration! See my ASA TCP MSS notes for details.
 * One of the triggers of the bug is configuration (new or changes) of VTI Tunnel Interfaces.
+* Remove and reapply the `sysopt connection tcpmss ...` setting to work around the bug.
 
 ## VTI IPv6 Support
 
@@ -17,7 +36,7 @@ In [ASA version 9.19, support for IPv6 BGP was added to the VTI feature][4] set.
 New features are also listed on [the ASA New Features][asa-new-feat] documentation page.
 
 It sounds like a single VTI can use only one of either IPv4 or IPv6 for transport (source/dest for IPsec), and only one of either IPv4 or IPv6 for tunnel-data (tunnel mode).
-In order to support both IPv4 and IPv6 between two nodes, it appears that two VTI's would need to be created.
+In order to support both IPv4 and IPv6 between two nodes, it appears that two VTI's would need to be created?
 Good news is that the maximum number of VTI interfaces was increased when IPv6 tunnel mode was added.
 
 ## Dynamic VPN with BGP
@@ -41,5 +60,6 @@ Use command `show vpn-sessiondb license-summary` to view current and historical 
 [asa916rn]: https://www.cisco.com/c/en/us/td/docs/security/asa/asa916/release/notes/asarn916.html
 [asa918vpn-vti]: https://www.cisco.com/c/en/us/td/docs/security/asa/asa918/configuration/vpn/asa-918-vpn-config/vpn-vti.html
 [asa-new-feat]: https://www.cisco.com/c/en/us/td/docs/security/asa/roadmap/asa_new_features.html
-[4]: https://www.cisco.com/c/en/us/td/docs/security/asa/asa919/configuration/vpn/asa-919-vpn-config/vpn-vti.html
+[4]: https://www.cisco.com/c/en/us/td/docs/security/asa/asa924/configuration/vpn/asa-924-vpn-config/vpn-vti.html
 [5]: https://community.cisco.com/t5/security-knowledge-base/diffie-hellman-groups/ta-p/3147010
+[6]: https://www.cisco.com/c/en/us/td/docs/security/asa/asa-cli-reference/T-Z/asa-command-ref-T-Z/m_tl-tz.html
