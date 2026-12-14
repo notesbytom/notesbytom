@@ -2,6 +2,24 @@
 
 Route-Based VPN is available on Cisco ASA devices with the VTI feature in recent software versions. 
 
+## DHCP Relay Failover Bug
+
+DHCP Relay configuration on Cisco ASA has traditionally required specifying the outbound interface name over which the Relay Server is reached.
+There is a DHCP Relay configuration syntax which appears to use the routing table dynamically to locate the relay server, however it appears to be implemented under the hood with interface name.
+* When the DHCP Relay Server reachability changes routing paths with interface-agnostic configuration.
+  * The DHCP Relay Enablement commands magically disappear from the running configuration
+  * The DHCP Relay Server would be reachable over an alternative routing path, but the missing commands result in DHCP Relay disablement/failure.
+* As a workaround, users can configure Embedded Event Manager recurring job to re-apply the DHCP Relay Enablement commands.
+  * This can be done on an interval based on the needs of your deployment, something like 15-minute interval might work.
+* This bug has been seen using Virtual Tunnel Interfaces (VTI) primary and alternate to reach the DHCP Relay Server
+  * When the best route primary VTI goes down, the bug is triggered. Routing fails over to the alternate secondary VTI, but DHCP Relay ends up disabled due to the bug.
+* ASA v9.14.1+ added a feature for statically configuring [DHCP Relay Server outbound over a VTI tunnel][asa-new-feat], but sadly that provides No failover option if that VTI goes down.
+  * For failover, the interface-agnostic configuration syntax for DHCP Relay must be used.
+* An alternative would be to use a Loopback interface as the Source for DHCP Relay traffic, but sadly the loopback is not configurable as a DHCP Relay source interface.
+  * This would be a good thing to request as a feature enhancement - dhcp relay configured via the loopback interface.
+* Another related bug, the ASDM GUI appears to have options for interface-agnostic dhcp relay config - but this appears to be broken in the latest releases.
+  * Workaround is to use the command line to configure interface-agnostic DHCP Relay, but the above bug limits the usefulness of this configuration style.
+
 ## Policy Based Traffic Selectors
 
 The older Crypto Map IPsec configuration style was used to specify Policy-Based Traffic Selectors.
