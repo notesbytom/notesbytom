@@ -22,6 +22,7 @@ From [ASA CLI Configuration Guide - Management Access][2]
 * Feature Name: *"Separate authentication for users with SSH public key authentication and users with passwords"*
 * Platform Releases: Added in 9.6.3 and 9.8.1
 * Description Snippet: *"When you explicitly configure AAA SSH authentication, this configuration only applies for for usernames with passwords, and you can use any AAA server type (aaa authentication ssh console radius_1 , for example). For example, some users can use public key authentication using the local database, and other users can use passwords with RADIUS."*
+* Note that SSH Public Key Authentication is Unavailable/Unusable for Serial Console/Terminal or ASDM GUI access.
 
 ## SSH X.509 User Certificates
 
