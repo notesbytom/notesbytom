@@ -24,6 +24,7 @@ Notes for Cisco products End of Life.
 | [Firepower 21xx Firewall][2]   | 27 May 2025            | 27 May 2026            | 22 Aug 2029     | 31 May 2030    |
 | [ASA 5508 + 5516 Firewall][1]  | 2 August 2021          | 2 August 2022          | 28 Oct 2025     | 31 Aug 2026    |
 | [ASA 5525 + 5545 Firewall][4]  | 4 September 2020       | 4 September 2021       | 30 Nov 2024     | 30 Sept 2025   |
+| [IP Conference Phone 8831][6]  | October 7, 2019        | October 6, 2020        | January 2, 2024 | 31 Oct 2024    |
 
 ## Catalyst Switch In-Service Software Upgrade (ISSU)
 
@@ -45,3 +46,4 @@ Notes for Cisco products End of Life.
 [3]: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst_standalones/b-in-service-software-upgrade-issu.html
 [4]: https://www.cisco.com/c/en/us/products/collateral/security/asa-firepower-services/eos-eol-notice-c51-743545.html
 [5]: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9500-series-switches/214406-in-service-software-upgrade-issu-on-ca.html
+[6]: https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/unified-ip-conference-phone-8831/eos-eol-notice-c51-741241.html
