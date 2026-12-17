@@ -35,11 +35,12 @@ Notes for Cisco products End of Life.
 
 * https://bst.cloudapps.cisco.com/bugsearch
 
-## Cisco Security Software Checker
+## Cisco Security Advisories and Software Checker
 
-*Search for Cisco **Security Advisories** that apply to specific software releases.*
-
-* https://sec.cloudapps.cisco.com/security/center/softwarechecker.x
+* [Cisco Security Advisories][7] - publication listing
+* [Cisco Security - Software Checker][8]
+  * Search for Cisco Security Advisories that apply to specific software releases.
+  * Lists "First Fixed or Not Affected" release(s) for each applicable advisory.
 
 [1]: https://www.cisco.com/c/en/us/products/collateral/security/asa-5500-series-next-generation-firewalls/eos-eol-notice-c51-744798.html
 [2]: https://www.cisco.com/c/en/us/products/collateral/security/firepower-ngfw/firepower-2100-series-sec-app-5-yr-sub-eol.html
@@ -47,3 +48,5 @@ Notes for Cisco products End of Life.
 [4]: https://www.cisco.com/c/en/us/products/collateral/security/asa-firepower-services/eos-eol-notice-c51-743545.html
 [5]: https://www.cisco.com/c/en/us/support/docs/switches/catalyst-9500-series-switches/214406-in-service-software-upgrade-issu-on-ca.html
 [6]: https://www.cisco.com/c/en/us/products/collateral/collaboration-endpoints/unified-ip-conference-phone-8831/eos-eol-notice-c51-741241.html
+[7]: https://sec.cloudapps.cisco.com/security/center/publicationListing.x
+[8]: https://sec.cloudapps.cisco.com/security/center/softwarechecker.x
