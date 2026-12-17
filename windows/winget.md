@@ -16,7 +16,10 @@ Package Management on Windows now supports the `winget` command-line tool.
 ## Download for Offline Install
 
 For offline install needs, try the [`winget download`][1] command.
-* One app to try this with: "Windows Notepad [9MSMLRH6LZF3]"
+* Some Windows 11 `msstore` sourced MSIX apps to try this with:
+  * `Windows Notepad [9MSMLRH6LZF3]`
+  * `Paint [9PCFS5B6T72H]`
+  * `Snipping Tool [9MZ95KL8MR0L]`
 * If applicable try options like `--skip-license`, `--accept-package-agreements`, `--architecture x64`
 * There is an odd bug for winget with the msstore source where many apps show `PackageVersion: Unknown`
 
