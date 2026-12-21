@@ -56,6 +56,8 @@ the `winget-cli` source code `AppInstallerCLIE2ETests` project.
   * *Add your manifest files to the repository in the following folder structure: manifests / letter / publisher / application / version*
 * Practical Example using IndexCreationTool
   * [winget-pkgs-selfhost][6] project by pl4nty on github
+* If multiple sources host the same package, there is a new `--priority` option to the `source add` and `source edit` commands.
+  * https://github.com/microsoft/winget-cli/blob/master/doc/release-notes-archive/ReleaseNotes.1.30.md
 
 [1]: https://learn.microsoft.com/en-us/windows/package-manager/winget/download
 [2]: https://learn.microsoft.com/en-us/windows/package-manager/winget/install
